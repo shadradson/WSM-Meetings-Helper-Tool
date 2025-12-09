@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Meeting Notes Assistant",
+  "version": "1.0.0",
+  "description": "Manage personal notes for meeting participants across Google Meet, Microsoft Teams, and Zoom",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://meet.google.com/*",
+    "*://teams.microsoft.com/*",
+    "*://*.zoom.us/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://meet.google.com/*"],
+      "js": ["shared/storage.js", "shared/utils.js", "content/meet.js"],
+      "css": ["content/notes.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://teams.microsoft.com/*"],
+      "js": ["shared/storage.js", "shared/utils.js", "content/teams.js"],
+      "css": ["content/notes.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.zoom.us/*"],
+      "js": ["shared/storage.js", "shared/utils.js", "content/zoom.js"],
+      "css": ["content/notes.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

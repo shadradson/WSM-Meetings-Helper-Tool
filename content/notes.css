@@ -1,0 +1,96 @@
+/* Common styles for notes display across all platforms */
+
+.meeting-note-display {
+  color: #5f6368;
+  font-size: 0.85em;
+  font-style: italic;
+  margin-left: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.meeting-note-display:hover {
+  color: #1a73e8;
+}
+
+.meeting-note-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.meeting-note-input {
+  padding: 2px 6px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  font-size: 0.85em;
+  width: 150px;
+  outline: none;
+  font-family: inherit;
+}
+
+.meeting-note-input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+}
+
+.meeting-note-save,
+.meeting-note-cancel {
+  border: none;
+  border-radius: 3px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+
+.meeting-note-save {
+  background: #1a73e8;
+  color: white;
+}
+
+.meeting-note-save:hover {
+  background: #1557b0;
+}
+
+.meeting-note-cancel {
+  background: #dadce0;
+  color: #5f6368;
+}
+
+.meeting-note-cancel:hover {
+  background: #bdc1c6;
+}
+
+/* Platform-specific adjustments */
+
+/* Google Meet */
+[data-meeting-platform="meet"] .meeting-note-display {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Microsoft Teams */
+[data-meeting-platform="teams"] .meeting-note-display {
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Zoom */
+[data-meeting-platform="zoom"] .meeting-note-display {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8em;
+}
+
+/* Note container to prevent layout issues */
+.meeting-note-container {
+  display: inline-block;
+  margin-left: 2px;
+}

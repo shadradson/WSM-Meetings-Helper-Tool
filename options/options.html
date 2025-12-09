@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting Notes - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 Meeting Notes Assistant</h1>
+      <p>Manage your contacts and settings</p>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="contacts">Contacts</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+      </div>
+
+      <!-- Contacts Tab -->
+      <div id="contacts-tab" class="tab-content active">
+        <div class="toolbar">
+          <div class="search-box">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search contacts..."
+              autocomplete="off"
+            >
+          </div>
+          <button id="addContactBtn" class="btn-primary">+ Add Contact</button>
+        </div>
+
+        <div id="contactsList" class="contacts-list">
+          <!-- Contacts will be dynamically loaded here -->
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <p>No contacts yet</p>
+          <p class="empty-state-subtitle">Click "Add Contact" to create your first note</p>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="settings-tab" class="tab-content">
+        <div class="settings-section">
+          <h2>Platform Settings</h2>
+          
+          <div class="setting-group">
+            <div class="setting-item">
+              <div class="setting-info">
+                <h3>Google Meet</h3>
+                <p>Show notes in Google Meet meetings</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="meetEnabledSetting" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <h3>Microsoft Teams</h3>
+                <p>Show notes in Microsoft Teams meetings</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="teamsEnabledSetting" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <h3>Zoom</h3>
+                <p>Show notes in Zoom meetings</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="zoomEnabledSetting" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>Teams Guest Name</h2>
+          <div class="setting-group">
+            <div class="input-group">
+              <label for="teamsGuestName">Default name when joining Teams as guest:</label>
+              <input 
+                type="text" 
+                id="teamsGuestName" 
+                placeholder="Enter your name"
+                class="text-input"
+              >
+              <p class="help-text">This name will be auto-filled when joining Teams meetings as a guest</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>Data Management</h2>
+          <div class="setting-group">
+            <button id="exportDataBtn" class="btn-secondary">📥 Export Data</button>
+            <button id="importDataBtn" class="btn-secondary">📤 Import Data</button>
+            <input type="file" id="importFileInput" accept=".json" style="display: none;">
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Contact Edit Modal -->
+  <div id="contactModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Contact</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="contactName">Name *</label>
+          <input 
+            type="text" 
+            id="contactName" 
+            placeholder="e.g., John Doe"
+            class="text-input"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">Email (optional)</label>
+          <input 
+            type="email" 
+            id="contactEmail" 
+            placeholder="john.doe@example.com"
+            class="text-input"
+          >
+          <p class="help-text">Used for more accurate matching</p>
+        </div>
+
+        <div class="form-group">
+          <label for="contactNote">Note *</label>
+          <textarea 
+            id="contactNote" 
+            placeholder="e.g., Pronounced 'Jo Ann'"
+            class="text-input"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="contactAliases">Aliases (optional)</label>
+          <input 
+            type="text" 
+            id="contactAliases" 
+            placeholder="e.g., Johnny, Jon (comma-separated)"
+            class="text-input"
+          >
+          <p class="help-text">Alternative names to match this person</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelBtn" class="btn-secondary">Cancel</button>
+        <button id="saveContactBtn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
